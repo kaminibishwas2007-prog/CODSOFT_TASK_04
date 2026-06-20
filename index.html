@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOB PRODUCTS MARKETING | E-commerce Website</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="BOB PRODUCTS MARKETING home">
+        <span class="brand-mark">BPM</span>
+        <span>BOB PRODUCTS MARKETING</span>
+      </a>
+
+      <nav class="category-nav" aria-label="Shop categories">
+        <button class="nav-pill is-active" type="button" data-category="All">All</button>
+        <button class="nav-pill" type="button" data-category="Decor">Decor</button>
+        <button class="nav-pill" type="button" data-category="Audio">Audio</button>
+        <button class="nav-pill" type="button" data-category="Kitchen">Kitchen</button>
+        <button class="nav-pill" type="button" data-category="Travel">Travel</button>
+        <button class="nav-pill" type="button" data-category="Wellness">Wellness</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-field" for="searchInput">
+          <span class="sr-only">Search products</span>
+          <input id="searchInput" type="search" placeholder="Search products" autocomplete="off" />
+        </label>
+        <button class="icon-button cart-button" id="cartToggle" type="button" aria-label="Open shopping cart">
+          <span class="bag-icon" aria-hidden="true"></span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-content">
+          <p class="eyebrow">Spring edit now live</p>
+          <h1 id="heroTitle">BOB PRODUCTS MARKETING</h1>
+          <p>
+            Shop refined home, travel, audio, and wellness essentials with a fast, searchable store experience.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#products">Shop new arrivals</a>
+            <span class="shipping-note">Free shipping over $75</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="store-summary" aria-label="Store highlights">
+        <div>
+          <span class="summary-value">48 hr</span>
+          <span class="summary-label">Dispatch</span>
+        </div>
+        <div>
+          <span class="summary-value">4.8</span>
+          <span class="summary-label">Average rating</span>
+        </div>
+        <div>
+          <span class="summary-value">30 day</span>
+          <span class="summary-label">Returns</span>
+        </div>
+      </section>
+
+      <section class="shop-layout" id="products" aria-labelledby="productsTitle">
+        <aside class="filters" aria-label="Product filters">
+          <div class="filters-header">
+            <h2>Filters</h2>
+            <button class="text-button" id="resetFilters" type="button">Reset</button>
+          </div>
+
+          <label class="control-group" for="priceRange">
+            <span>Max price</span>
+            <strong id="priceValue">$220</strong>
+            <input id="priceRange" type="range" min="40" max="220" step="10" value="220" />
+          </label>
+
+          <label class="control-group" for="ratingFilter">
+            <span>Minimum rating</span>
+            <select id="ratingFilter">
+              <option value="0">Any rating</option>
+              <option value="4.5">4.5 and up</option>
+              <option value="4.7">4.7 and up</option>
+              <option value="4.8">4.8 and up</option>
+            </select>
+          </label>
+
+          <label class="check-row" for="stockFilter">
+            <input id="stockFilter" type="checkbox" />
+            <span>In stock only</span>
+          </label>
+        </aside>
+
+        <div class="product-zone">
+          <div class="section-toolbar">
+            <div>
+              <p class="eyebrow">Curated catalog</p>
+              <h2 id="productsTitle">Featured products</h2>
+            </div>
+            <label class="sort-control" for="sortSelect">
+              <span>Sort by</span>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>No products found</h3>
+            <p>Try a different search term, category, or price range.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Your bag</p>
+          <h2 id="cartTitle">Shopping cart</h2>
+        </div>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Close shopping cart">
+          <span class="close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <button class="checkout-button" id="checkoutButton" type="button">Checkout</button>
+      </div>
+    </aside>
+
+    <dialog class="quick-view" id="quickView">
+      <button class="icon-button dialog-close" id="closeQuickView" type="button" aria-label="Close product preview">
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+      <div class="quick-view-body">
+        <img id="quickImage" src="assets/arc-lamp.png" alt="" />
+        <div>
+          <p class="eyebrow" id="quickCategory"></p>
+          <h2 id="quickName"></h2>
+          <p id="quickDescription"></p>
+          <div class="quick-meta">
+            <strong id="quickPrice"></strong>
+            <span id="quickRating"></span>
+          </div>
+          <button class="checkout-button" id="quickAdd" type="button">Add to cart</button>
+        </div>
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"> <p class="col-md-4 mb-0 text-body-secondary">© 2025 Company, Inc</p> <a href="/" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none" aria-label="Bootstrap"> <svg class="bi me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg> </a> <ul class="nav col-md-4 justify-content-end"> <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Home</a></li> <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li> <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li> <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li> <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">About</a></li> </ul> </footer>
+      </div>
+
+    </dialog>
+  </body>
+</html>
